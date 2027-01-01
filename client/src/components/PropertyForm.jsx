@@ -33,12 +33,12 @@ export default function PropertyForm({ property, onSave, onCancel, saving }) {
         <label>Area<input name="area" value={form.area} onChange={handleChange} maxLength="100" placeholder="BTM Layout" required /></label>
       </div>
       <div className="form-row">
-        <label>Monthly rent (?)<input type="number" name="rent" value={form.rent} onChange={handleChange} min="0" step="0.01" placeholder="8000" required /></label>
-        <label>Food / month (?)<input type="number" name="food" value={form.food} onChange={handleChange} min="0" step="0.01" required /></label>
+        <label>Monthly rent (INR)<input type="number" name="rent" value={form.rent} onChange={handleChange} min="0" step="0.01" placeholder="8000" required /></label>
+        <label>Food / month (INR)<input type="number" name="food" value={form.food} onChange={handleChange} min="0" step="0.01" required /></label>
       </div>
       <div className="form-row">
-        <label>Utilities / month (?)<input type="number" name="utilities" value={form.utilities} onChange={handleChange} min="0" step="0.01" required /></label>
-        <label>One-time deposit (?)<input type="number" name="deposit" value={form.deposit} onChange={handleChange} min="0" step="0.01" required /></label>
+        <label>Utilities / month (INR)<input type="number" name="utilities" value={form.utilities} onChange={handleChange} min="0" step="0.01" required /></label>
+        <label>One-time deposit (INR)<input type="number" name="deposit" value={form.deposit} onChange={handleChange} min="0" step="0.01" required /></label>
       </div>
       <label>Notes <span className="optional">(optional)</span><textarea name="notes" value={form.notes} onChange={handleChange} maxLength="500" rows="3" placeholder="Food included, distance to office, contact details..." /></label>
       <div className="estimate"><div><span>Monthly total</span><strong>{rupees(monthlyTotal(form))}</strong></div><div><span>First month + deposit</span><strong>{rupees(firstMonthTotal(form))}</strong></div></div>
