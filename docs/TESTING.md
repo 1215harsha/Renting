@@ -1,33 +1,39 @@
 # Testing notes
 
-## Verified in this workspace
+Test date: 1 January 2027
 
-- `npm run build`: passed (React compiled successfully).
-- `npm test`: 7 tests passed, 0 failed.
-- `npm run test:api`: blocked at setup by the environment denying a connection to localhost MongoDB (`EACCES`). The database operations have NOT been independently verified yet.
+The application was tested using GitHub Actions with Node.js, a real MongoDB 8 service, Express and Chromium. The database for the API tests is isolated from actual user data and is removed after testing. The browser screenshots contain fictional demonstration properties.
 
-## Local acceptance checks (complete before submission)
+[Successful test run](https://github.com/1215harsha/Renting/actions/runs/53126237962)
 
-| Check | Expected | Result after actual run |
-| --- | --- | --- |
-| Open app | Empty list or existing properties | Not run |
-| Add demo PG | Card created and monthly/first-month costs correct | Not run |
-| Refresh | The saved record persists | Not run |
-| Edit cost and status | Correct totals and shortlist count | Not run |
-| Filter/sort | Visible cards match selected criteria | Not run |
-| Enter negative amount | Form or API rejects it | Not run |
-| Delete a test record | Confirmation and successful removal | Not run |
-| API integration tests | All 7 tests pass against actual MongoDB | Not run (sandbox connection blocked) |
+| Check | Result |
+| --- | --- |
+| React production build | Passed |
+| Unit tests (validation, totals, filtering) | 7 passed |
+| GET returns empty list | Passed |
+| POST creates a document; database read confirms it | Passed |
+| GET returns the saved property | Passed |
+| PUT changes rent and status in the database | Passed |
+| POST rejects negative rent without adding a document | Passed |
+| Invalid ID and missing record return proper errors | Passed |
+| DELETE removes the document in the database | Passed |
+| Browser adds two properties and refreshes | Passed |
+| Monthly and first-month cost calculations | Passed |
+| Budget, search and status filters; sorting | Passed |
+| Browser edit and refresh confirms update | Passed |
+| Browser delete and refresh confirms removal | Passed |
+| Desktop and mobile screenshots | Captured |
 
-After running on your machine, add actual observations; do not mark a check passed merely because its expected result is written here.
+## Bug fixed
 
-## Code0 persistence check
+The first browser screenshot revealed unclear currency labels. Replaced them with INR and reran the build, unit tests, database tests and browser checks. All passed.
 
-Code0 suggested the following checks after adding a sample property:
+## Running the same checks locally
 
-- Confirm the POST request returns 201 and a saved property object.
-- Refresh the browser; the GET request should reload the stored property.
-- Restart the server and refresh again to confirm the record is not just in React state.
-- If using MongoDB Compass or mongosh, open the `renting` database (or the one in `MONGO_URI`) and inspect its `properties` collection.
+Start MongoDB, then run `npm test` and `npm run test:api`. For a different MongoDB server, set `TEST_MONGO_URI`. The workflow in `.github/workflows/verify.yml` runs the same tests and captures screenshots.
 
-These steps are verification instructions; do not mark them as passed until they have been performed.
+The assistant's original local execution environment blocked connections to localhost MongoDB, so live testing was completed in GitHub Actions instead. These are automated test results, not a claim that the applicant personally ran them. The applicant should review the results and repeat the demo before submission.
+
+## Known limitations
+
+This learning project has no login or multi-user access control. The test run does not check production-scale performance or security. Server restart persistence was suggested by Code0 but was not separately tested; database reads and browser refresh persistence were tested.
