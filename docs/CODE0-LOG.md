@@ -32,7 +32,7 @@ Date: 1 January 2027. Code0 (CodeZero VS Code extension) was used through a conn
 
 - Code0 suggested checking HTTP 201, refreshing to fetch the list again, restarting the application, and querying the `properties` collection. It also pointed to the existing API tests.
 - Verification: Checked `server/index.js` and confirmed the connection variable is `MONGO_URI`. Reviewed the integration test which checks the API response and reads the record back using `Property.findById()`. A generated ID on its own is not definitive evidence of persistence; reading it back is stronger evidence.
-- Outcome: Added these concrete checks to the test plan. Live database verification is pending because the assistant's local execution environment blocks localhost connections. Run the API suite on the developer's machine before claiming it passed.
+- Outcome: Added these concrete checks to the test plan. The assistant ran the integration suite on GitHub Actions with actual MongoDB 8: all seven API tests passed, including direct database reads after create, edit and delete. The browser refreshed successfully after each operation. [Test run](https://github.com/1215harsha/Renting/actions/runs/53126237962). A separate server restart was not tested. The applicant should repeat the demo and understand the checks before submission.
 
 ## Setup note
 
