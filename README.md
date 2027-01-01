@@ -66,6 +66,14 @@ You can also run `npm run build` followed by `npm start` and open http://localho
 
 Add a sample PG with rent 8000, food 1500, utilities 500 and deposit 5000. Its monthly cost should be INR 10000 and its first-month cost should be INR 15000. Add another property, filter by budget, edit a record, refresh the page to check saved data and delete the sample property.
 
+## Screenshots
+
+The following screenshot was captured from the running application with sample data.
+
+![Renting desktop view](docs/screenshots/desktop.png)
+
+[Mobile view](docs/screenshots/mobile.png)
+
 ## Testing
 
 ```bash
@@ -73,7 +81,7 @@ npm test
 npm run test:api
 ```
 
-The React build and all 7 unit tests passed. The API tests require a running MongoDB instance; live database testing is pending. See [testing notes](docs/TESTING.md).
+The React build passed. All 7 unit tests and all 7 API tests passed against a real MongoDB 8 instance using GitHub Actions. The browser checks also passed for adding, filtering, sorting, editing, deleting and refreshing saved properties. See [test results](https://github.com/1215harsha/Renting/actions/runs/53126237962) and [testing notes](docs/TESTING.md).
 
 ## Code0 usage
 
