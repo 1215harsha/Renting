@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/verify.yml'
+      - 'client/**'
+      - 'server/**'
   workflow_dispatch:
 
 permissions:
@@ -87,6 +89,18 @@ jobs:
             assert.equal(await cards.count(),1);
             await page.getByRole('button',{name:'Clear filters'}).click();
             await second.waitFor();
+            await page.locator('.filters input[type="text"], .filters input[placeholder="Name, city or area"]').fill('Bengaluru');
+            await second.waitFor({state:'hidden'});
+            assert.equal(await cards.count(),1);
+            await page.getByRole('button',{name:'Clear filters'}).click();
+            await second.waitFor();
+            await page.locator('.filters select').nth(0).selectOption('Shortlisted');
+            await second.waitFor({state:'hidden'});
+            assert.equal(await cards.count(),1);
+            await page.getByRole('button',{name:'Clear filters'}).click();
+            await second.waitFor();
+            await page.locator('.filters select').nth(1).selectOption('Lowest monthly cost');
+            assert.match(await cards.first().innerText(), /Green View PG/);
             await first.getByRole('button',{name:'Edit'}).click();
             await form.locator('[name="rent"]').fill('9000');
             await form.locator('[name="status"]').selectOption('Visited');
@@ -102,7 +116,7 @@ jobs:
             await page.reload();
             await first.waitFor();
             assert.equal(await cards.count(),1);
-            console.log('Browser checks passed: create, refresh, totals, budget filter, edit, delete and persistence.');
+            console.log('Browser checks passed: create, refresh, totals, budget, search, status filter, sorting, edit, delete and persistence.');
           } finally {
             await browser.close();
           }
